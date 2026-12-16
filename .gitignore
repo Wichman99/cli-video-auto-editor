@@ -222,6 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# MP4 and MOV
-*.MP4
-*.MOV
+# MP4, MOV, MKV
+*.mp4
+*.mov
+*.mkv
