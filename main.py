@@ -1,6 +1,6 @@
 import argparse
 import math
-from moviepy import VideoFileClip
+from moviepy import VideoFileClip, concatenate_videoclips
 import numpy as np
 
 parser = argparse.ArgumentParser()
@@ -29,4 +29,8 @@ while t < video.duration:
   t += 0.1
 
 print(f"Found {len(intervals)} active segments.")
+clips = [video.subclipped(s, e) for s, e in intervals]
+final = concatenate_videoclips(clips)
+final.write_videofile(args.output, codec="libx264", audio_codec="aac")
+final.close()
 video.close()
